@@ -48,9 +48,7 @@ Based on the ERD schema, the database consists of three main entities with relat
 
 ---
 
-## 📁 Recommended Project Structure
-
-This modular structure separates concerns (routing, schemas, database models, business logic/CRUD, and configuration) following standard FastAPI best practices:
+## 📁 Project Structure
 
 ```text
 blog-api/
@@ -98,7 +96,7 @@ blog-api/
 
 ---
 
-## 🌐 API Endpoints Specification
+## API Endpoints Specification
 
 ### 1. Users (`/api/v1/users`)
 
