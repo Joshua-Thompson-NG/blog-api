@@ -2,6 +2,7 @@ from fastapi import HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.crud.security import hash_password
 from app.models import User
 from app.schemas import UserCreate, UserUpdate
 
@@ -62,7 +63,7 @@ def create_user(user: UserCreate, session: Session):
     raw_password = user_data.pop("password")
     new_user = User(
         **user_data,
-        password_hash=raw_password
+        password_hash=hash_password(raw_password)
     )
     session.add(new_user)
     session.commit()
@@ -71,8 +72,12 @@ def create_user(user: UserCreate, session: Session):
 
 def update_user(user_id: int, session: Session, user: UserUpdate):
     user_db = get_user_by_id(user_id, session)
+    update_data = user.model_dump(exclude_unset=True)
 
-    for k,v in user.model_dump(exclude_unset=True).items():
+    if "password" in update_data:
+        raw_password = update_data.pop("password")
+        user_db.password_hash = hash_password(raw_password)
+    for k,v in update_data.items():
         setattr(user_db, k, v)
 
     session.commit()

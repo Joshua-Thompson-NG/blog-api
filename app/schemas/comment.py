@@ -2,8 +2,6 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict
 
-from app.models import Comment
-
 
 class CommentCreate(BaseModel):
     post_id: int

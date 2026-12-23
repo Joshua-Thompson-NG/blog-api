@@ -22,8 +22,12 @@ from app.crud.crud_user import (
     soft_delete_user,
     update_user,
 )
+from app.crud.security import hash_password, verify_password
 
 __all__ = [
+    # Security
+    "hash_password",
+    "verify_password",
     # User CRUD
     "get_user_by_id",
     "get_user_by_email",
