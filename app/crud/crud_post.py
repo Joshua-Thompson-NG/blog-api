@@ -56,6 +56,10 @@ def create_post(post: PostCreate, session: Session):
     if existing_slug:
         raise HTTPException(status_code=409, detail="Slug already exists")
     new_post = Post(**post.model_dump())
+
+    if new_post.status == PostStatus.PUBLISHED:
+        new_post.published_at = func.now()
+        
     session.add(new_post)
     session.commit()
     session.refresh(new_post)
@@ -71,6 +75,11 @@ def update_post(post_id:int, session: Session, post: PostUpdate):
         )
         if existing_slug:
             raise HTTPException(status_code=409, detail="Slug already exists")
+
+    if "status" in update_data:
+        new_status = update_data["status"]
+        if new_status == PostStatus.PUBLISHED and post_db.published_at is None:
+            post_db.published_at = func.now()
 
     for k,v in update_data.items():
         setattr(post_db, k, v)

@@ -5,9 +5,9 @@ from app.config import get_settings
 
 settings = get_settings()
 
-sqlite_url = settings.database_url
+db_url = str(settings.database_url)
 
-engine = create_engine(sqlite_url, connect_args={"check_same_thread": False})
+engine = create_engine(db_url)
 
 SessionLocal = sessionmaker(autocommit=False,autoflush=False,bind=engine)
 
